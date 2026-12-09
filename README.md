@@ -6,7 +6,7 @@ Currently only supported on Windows.
 
 <img width="1500" height="992" alt="image" src="https://github.com/user-attachments/assets/3c091b1d-fee4-47bc-9305-16b2f22e46d2" />
 
-The motivate for the creation of this plugin was to simply the process that a lot of mixers do, that is to split the bass into 2 tracks and then process them individually as low-end and mid-high.
+The motivation for the creation of this plugin was to simplify the process that a lot of mixers do, that is to split the bass into 2 tracks and then process them individually as low-end and mid-high.
 This plugin does that all in one box, colors the sound and allows for both, bass and high tones, shaping individually. 
 
 ## For the internal anatomy of the plugin check:
