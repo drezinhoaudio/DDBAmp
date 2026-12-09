@@ -126,12 +126,6 @@ The automated checks also confirmed:
 - All response, EQ, harmonic, dynamics, DC, and state/layout assertions passed
   in the final CTest run.
 
-## Running the tests
-
-```powershell
-cmake -S . -B build
-cmake --build build --config Release --target DDBAmp_Validation
-ctest --test-dir build -C Release --output-on-failure
 ```
 
 The CTest run updates `Response-Phase.svg`, `Harmonics.svg`, `Dynamics.svg`,
