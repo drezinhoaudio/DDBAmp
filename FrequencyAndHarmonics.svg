@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Frequency landmarks and harmonics in DDB Amp</title>
+  <desc id="desc">A logarithmic frequency map of fixed filters, adjustable crossover ranges, and EQ centers, plus conceptual harmonic spectra illustrating symmetric saturation and asymmetric fuzz.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop offset="0" stop-color="#111923"/><stop offset="1" stop-color="#0b1017"/>
+    </linearGradient>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #e8edf3; }
+      .muted { fill: #9eacba; }
+      .card { fill: #151f2a; stroke: #2b3947; stroke-width: 1.5; }
+      .grid { stroke: #34414e; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1800" height="1120" rx="24" fill="url(#background)"/>
+  <text x="70" y="72" font-size="34" font-weight="700">FREQUENCY &amp; HARMONICS</text>
+  <text x="70" y="108" font-size="16" class="muted">Filter landmarks and a conceptual guide to the harmonics introduced by nonlinear processing</text>
+
+  <rect class="card" x="60" y="145" width="1680" height="430" rx="16"/>
+  <text x="95" y="188" font-size="22" font-weight="700" fill="#6bc8d4">Frequency landmarks · logarithmic scale</text>
+  <text x="95" y="220" font-size="15" class="muted">Crossover frequencies divide paths; EQ center frequencies are separate tone-shaping points.</text>
+  <rect x="600" y="286" width="205" height="54" rx="12" fill="#55b88a" opacity="0.22" stroke="#62c98c"/>
+  <text x="702" y="309" font-size="14" text-anchor="middle" fill="#a5efc2">Bass Split</text>
+  <text x="702" y="329" font-size="13" text-anchor="middle" class="muted">150–400 Hz</text>
+  <rect x="707" y="354" width="242" height="54" rx="12" fill="#61a9e8" opacity="0.22" stroke="#61a9e8"/>
+  <text x="828" y="377" font-size="14" text-anchor="middle" fill="#b9ddff">High-Mid Split</text>
+  <text x="828" y="397" font-size="13" text-anchor="middle" class="muted">250–800 Hz</text>
+
+  <line x1="180" y1="452" x2="1620" y2="452" stroke="#8795a3" stroke-width="2"/>
+  <g class="grid">
+    <line x1="180" y1="442" x2="180" y2="462"/><line x1="515.5" y1="442" x2="515.5" y2="462"/>
+    <line x1="851" y1="442" x2="851" y2="462"/><line x1="1140" y1="442" x2="1140" y2="462"/>
+    <line x1="1429" y1="442" x2="1429" y2="462"/>
+    <line x1="1620" y1="442" x2="1620" y2="462"/>
+  </g>
+  <g font-size="13" class="muted" text-anchor="middle">
+    <text x="180" y="482">20 Hz</text><text x="515.5" y="482">100 Hz</text><text x="851" y="482">500 Hz</text>
+    <text x="1140" y="482">2 kHz</text><text x="1429" y="482">8 kHz</text>
+    <text x="1620" y="482">20 kHz</text>
+  </g>
+
+  <line x1="264.5" y1="270" x2="264.5" y2="452" stroke="#e9a86c" stroke-width="3"/>
+  <circle cx="264.5" cy="452" r="6" fill="#e9a86c"/>
+  <text x="264.5" y="256" font-size="14" text-anchor="middle" fill="#f3c59d">30 Hz HPF</text>
+  <line x1="1495" y1="270" x2="1495" y2="452" stroke="#bd91f2" stroke-width="3"/>
+  <circle cx="1495" cy="452" r="6" fill="#bd91f2"/>
+  <text x="1495" y="256" font-size="14" text-anchor="middle" fill="#d9c2ff">11 kHz LPF</text>
+
+  <rect x="193" y="500" width="710" height="48" rx="12" fill="#253244"/>
+  <text x="214" y="530" font-size="15" fill="#9ecbff">Bass EQ centers:</text>
+  <text x="365" y="530" font-size="15">60 · 80 · 120 · 150 Hz</text>
+  <rect x="930" y="500" width="750" height="48" rx="12" fill="#253244"/>
+  <text x="952" y="530" font-size="15" fill="#9ecbff">High-End EQ centers:</text>
+  <text x="1142" y="530" font-size="15">500 Hz · 1 kHz · 4 kHz · 8 kHz</text>
+
+  <rect class="card" x="60" y="605" width="820" height="440" rx="16"/>
+  <text x="95" y="650" font-size="22" font-weight="700" fill="#61a9e8">Harmonics from a 100 Hz tone</text>
+  <text x="95" y="680" font-size="15" class="muted">A pure sine begins with one spectral line at its fundamental (f0).</text>
+  <text x="95" y="720" font-size="15" fill="#bde3ff">Symmetric tanh / hard clip: odd harmonics dominate</text>
+  <line x1="125" y1="875" x2="820" y2="875" stroke="#71808e" stroke-width="1.5"/>
+  <g stroke="#61a9e8" stroke-width="20" stroke-linecap="round">
+    <line x1="190" y1="875" x2="190" y2="765"/><line x1="390" y1="875" x2="390" y2="842"/>
+    <line x1="590" y1="875" x2="590" y2="851"/><line x1="790" y1="875" x2="790" y2="860"/>
+  </g>
+  <g font-size="13" class="muted" text-anchor="middle">
+    <text x="190" y="900">f0 · 100</text><text x="290" y="900">2f0 · 200</text><text x="390" y="900">3f0 · 300</text>
+    <text x="490" y="900">4f0 · 400</text><text x="590" y="900">5f0 · 500</text><text x="690" y="900">6f0 · 600</text>
+    <text x="790" y="900">7f0 · 700 Hz</text>
+  </g>
+  <text x="95" y="950" font-size="14" class="muted">Illustrative spectrum only. Harmonic levels depend on signal level and drive;</text>
+  <text x="95" y="974" font-size="14" class="muted">symmetric nonlinear curves do not create even harmonics from an ideal sine.</text>
+
+  <rect class="card" x="920" y="605" width="820" height="440" rx="16"/>
+  <text x="955" y="650" font-size="22" font-weight="700" fill="#bd91f2">Asymmetric fuzz can add even harmonics</text>
+  <text x="955" y="680" font-size="15" class="muted">The fuzz curve includes a squared term, so it is not odd-symmetric.</text>
+  <text x="955" y="720" font-size="15" fill="#e2ceff">Conceptual output spectrum · even and odd multiples may appear</text>
+  <line x1="985" y1="875" x2="1680" y2="875" stroke="#71808e" stroke-width="1.5"/>
+  <g stroke="#bd91f2" stroke-width="20" stroke-linecap="round">
+    <line x1="1050" y1="875" x2="1050" y2="765"/><line x1="1150" y1="875" x2="1150" y2="841"/>
+    <line x1="1250" y1="875" x2="1250" y2="825"/><line x1="1350" y1="875" x2="1350" y2="850"/>
+    <line x1="1450" y1="875" x2="1450" y2="846"/><line x1="1550" y1="875" x2="1550" y2="858"/>
+    <line x1="1650" y1="875" x2="1650" y2="854"/>
+  </g>
+  <g font-size="13" class="muted" text-anchor="middle">
+    <text x="1050" y="900">f0</text><text x="1150" y="900">2f0</text><text x="1250" y="900">3f0</text>
+    <text x="1350" y="900">4f0</text><text x="1450" y="900">5f0</text><text x="1550" y="900">6f0</text><text x="1650" y="900">7f0</text>
+  </g>
+  <text x="955" y="950" font-size="14" class="muted">This is a qualitative illustration, not a measured plugin spectrum.</text>
+  <text x="955" y="974" font-size="14" class="muted">Crossover and EQ settings shape levels; they do not define harmonic multiples.</text>
+</svg>

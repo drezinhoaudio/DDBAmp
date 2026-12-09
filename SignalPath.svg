@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1020" viewBox="0 0 2560 1020" role="img" aria-labelledby="title description">
+  <title id="title">DDB Amp signal path</title>
+  <desc id="description">Input gain and a fixed 30 Hz high-pass feed the bass split. The low branch passes through bass EQ, saturation, and bass compression. The upper branch is split into mid and high tone paths, recombined through a four-band high-end EQ and fixed 11 kHz low-pass, then compressed. Both compressor outputs feed the output sum level and cabinet convolution.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111820"/>
+      <stop offset="1" stop-color="#1b2631"/>
+    </linearGradient>
+    <linearGradient id="sharedNode" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3945"/>
+      <stop offset="1" stop-color="#202d37"/>
+    </linearGradient>
+    <linearGradient id="bassNode" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#382f25"/>
+      <stop offset="1" stop-color="#29231d"/>
+    </linearGradient>
+    <linearGradient id="mainNode" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#283a32"/>
+      <stop offset="1" stop-color="#202b27"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a8bac8"/>
+    </marker>
+    <marker id="bassArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e2a35c"/>
+    </marker>
+    <marker id="mainArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7bc7a3"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .title { fill: #f2f5f7; font-size: 32px; font-weight: 700; letter-spacing: 2px; }
+      .subtitle { fill: #91a2af; font-size: 15px; letter-spacing: 1.4px; }
+      .node { fill: url(#sharedNode); stroke: #536574; stroke-width: 1.6; }
+      .bass-node { fill: url(#bassNode); stroke: #9a7247; stroke-width: 1.6; }
+      .main-node { fill: url(#mainNode); stroke: #568b73; stroke-width: 1.6; }
+      .sum-node { fill: #26333e; stroke: #91a2af; stroke-width: 1.8; }
+      .node-title { fill: #f4f6f7; font-size: 17px; font-weight: 700; letter-spacing: .7px; }
+      .node-copy { fill: #bac6ce; font-size: 14px; }
+      .tag { fill: #f1b86f; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+      .main-tag { fill: #8ad1ac; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; }
+      .wire { fill: none; stroke: #a8bac8; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .bass-wire { fill: none; stroke: #e2a35c; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#bassArrow); }
+      .main-wire { fill: none; stroke: #7bc7a3; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#mainArrow); }
+      .plain-wire { fill: none; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+      .branch-label { fill: #aab8c2; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
+      .legend { fill: #aab8c2; font-size: 13px; letter-spacing: .5px; }
+      .junction { stroke: #111820; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="2560" height="1020" rx="22" fill="url(#background)"/>
+  <path d="M48 105 H2512" stroke="#33424e" stroke-width="1.5"/>
+  <text class="title" x="56" y="55">DDB AMP</text>
+  <text class="subtitle" x="58" y="82">SIGNAL FLOW · STEREO PROCESSING</text>
+
+  <circle cx="1900" cy="68" r="6" fill="#e2a35c"/>
+  <text class="legend" x="1917" y="73">BASS PATH</text>
+  <circle cx="2070" cy="68" r="6" fill="#7bc7a3"/>
+  <text class="legend" x="2087" y="73">MID / HIGH PATH</text>
+  <circle cx="2290" cy="68" r="6" fill="#a8bac8"/>
+  <text class="legend" x="2307" y="73">SHARED / OUTPUT</text>
+
+  <!-- Signal wires are behind the nodes for clear direction and branch points. -->
+  <path class="wire" d="M108 540 H140"/>
+  <path class="wire" d="M320 540 H365"/>
+  <path class="wire" d="M515 540 H565"/>
+  <path class="wire" d="M755 540 H800"/>
+
+  <path class="bass-wire" d="M800 540 V220 H840"/>
+  <path class="main-wire" d="M800 540 H840"/>
+
+  <path class="bass-wire" d="M1030 220 H1070"/>
+  <path class="bass-wire" d="M1250 220 H1290"/>
+  <path class="bass-wire plain-wire" d="M1510 220 H2285 V460"/>
+
+  <path class="main-wire" d="M1030 540 H1060"/>
+  <path class="main-wire plain-wire" d="M1060 540 H1080 V420 H1110"/>
+  <path class="main-wire plain-wire" d="M1060 540 H1080 V740 H1110"/>
+  <path class="main-wire plain-wire" d="M1300 420 H1340 V540"/>
+  <path class="main-wire plain-wire" d="M1300 740 H1340 V540"/>
+  <path class="main-wire" d="M1340 540 H1385"/>
+  <path class="main-wire" d="M1575 540 H1620"/>
+  <path class="main-wire" d="M1760 540 H1795"/>
+  <path class="main-wire" d="M1995 540 H2190"/>
+  <path class="wire" d="M2285 620 V720"/>
+  <path class="wire" d="M2380 800 H2460"/>
+
+  <!-- Input and crossover stages -->
+  <circle cx="70" cy="540" r="38" fill="#26333e" stroke="#91a2af" stroke-width="2"/>
+  <text x="70" y="546" text-anchor="middle" class="node-title">IN</text>
+
+  <rect class="node" x="140" y="460" width="180" height="160" rx="12"/>
+  <text class="tag" x="160" y="489">INPUT STAGE</text>
+  <text class="node-title" x="160" y="519">INPUT GAIN</text>
+  <text class="node-copy" x="160" y="547">-12 to +12 dB</text>
+  <text class="node-copy" x="160" y="572">Linked tube drive</text>
+  <text class="node-copy" x="160" y="595">1.2x to 2x</text>
+
+  <rect class="node" x="365" y="475" width="150" height="130" rx="12"/>
+  <text class="tag" x="385" y="503">FIXED FILTER</text>
+  <text class="node-title" x="385" y="533">30 Hz HPF</text>
+  <text class="node-copy" x="385" y="560">Invisible</text>
+  <text class="node-copy" x="385" y="583">No controls</text>
+
+  <rect class="node" x="565" y="460" width="190" height="160" rx="12"/>
+  <text class="tag" x="585" y="489">CROSSOVER 1</text>
+  <text class="node-title" x="585" y="519">BASS SPLIT</text>
+  <text class="node-copy" x="585" y="547">150 to 400 Hz</text>
+  <text class="node-copy" x="585" y="572">Low / upper bands</text>
+  <circle cx="800" cy="540" r="7" fill="#e2a35c" class="junction"/>
+
+  <!-- Bass branch -->
+  <text class="branch-label" x="815" y="390">LOW BAND</text>
+  <rect class="bass-node" x="840" y="140" width="190" height="160" rx="12"/>
+  <text class="tag" x="860" y="169">BASS TONE</text>
+  <text class="node-title" x="860" y="199">4-BAND EQ</text>
+  <text class="node-copy" x="860" y="227">60 / 80 / 120 / 150 Hz</text>
+  <text class="node-copy" x="860" y="252">Each band: +/-12 dB</text>
+  <text class="node-copy" x="860" y="277">All bands active</text>
+
+  <rect class="bass-node" x="1070" y="140" width="180" height="160" rx="12"/>
+  <text class="tag" x="1090" y="169">BASS DRIVE</text>
+  <text class="node-title" x="1090" y="199">SATURATION</text>
+  <text class="node-copy" x="1090" y="227">Amount: 1x to 10x</text>
+  <text class="node-copy" x="1090" y="252">Mix control</text>
+  <text class="node-copy" x="1090" y="277">Overdrive adds +10x</text>
+
+  <rect class="bass-node" x="1290" y="140" width="220" height="160" rx="12"/>
+  <text class="tag" x="1310" y="169">LOW-BAND DYNAMICS</text>
+  <text class="node-title" x="1310" y="199">BASS COMPRESSOR</text>
+  <text class="node-copy" x="1310" y="227">On / Off · Threshold</text>
+  <text class="node-copy" x="1310" y="252">Attack · Release</text>
+  <text class="node-copy" x="1310" y="277">Auto / manual makeup</text>
+
+  <!-- Upper band split into parallel mid and high tone paths -->
+  <rect class="node" x="840" y="460" width="190" height="160" rx="12"/>
+  <text class="tag" x="860" y="489">CROSSOVER 2</text>
+  <text class="node-title" x="860" y="519">HIGH-MID SPLIT</text>
+  <text class="node-copy" x="860" y="547">250 to 800 Hz</text>
+  <text class="node-copy" x="860" y="572">Mid / high bands</text>
+  <circle cx="1060" cy="540" r="7" fill="#7bc7a3" class="junction"/>
+  <text class="branch-label" x="1088" y="401">MID BAND</text>
+  <text class="branch-label" x="1088" y="721">HIGH BAND</text>
+
+  <rect class="main-node" x="1110" y="345" width="190" height="150" rx="12"/>
+  <text class="main-tag" x="1130" y="374">MID-BAND TONE</text>
+  <text class="node-title" x="1130" y="404">TONE / DRIVE</text>
+  <text class="node-copy" x="1130" y="432">Linked macro: 1 to 24</text>
+  <text class="node-copy" x="1130" y="457">Overdrive adds +10x</text>
+  <text class="node-copy" x="1130" y="480">Tube character</text>
+
+  <rect class="main-node" x="1110" y="665" width="190" height="150" rx="12"/>
+  <text class="main-tag" x="1130" y="694">HIGH-BAND TONE</text>
+  <text class="node-title" x="1130" y="724">TONE / DRIVE</text>
+  <text class="node-copy" x="1130" y="752">Linked macro: 1 to 24</text>
+  <text class="node-copy" x="1130" y="777">Tube / Hard Clip / Fuzz</text>
+  <text class="node-copy" x="1130" y="802">Distortion switch · RMS level</text>
+  <circle cx="1340" cy="540" r="7" fill="#7bc7a3" class="junction"/>
+
+  <!-- Shared high-end processing and output -->
+  <rect class="main-node" x="1385" y="460" width="190" height="160" rx="12"/>
+  <text class="main-tag" x="1405" y="489">SHARED TONE</text>
+  <text class="node-title" x="1405" y="519">HIGH-END EQ</text>
+  <text class="node-copy" x="1405" y="547">500 Hz / 1 kHz</text>
+  <text class="node-copy" x="1405" y="572">4 kHz / 8 kHz</text>
+  <text class="node-copy" x="1405" y="597">Each band: +/-12 dB</text>
+
+  <rect class="node" x="1620" y="475" width="140" height="130" rx="12"/>
+  <text class="tag" x="1640" y="503">FIXED FILTER</text>
+  <text class="node-title" x="1640" y="533">11 kHz LPF</text>
+  <text class="node-copy" x="1640" y="560">After EQ</text>
+  <text class="node-copy" x="1640" y="583">No controls</text>
+
+  <rect class="main-node" x="1795" y="460" width="200" height="160" rx="12"/>
+  <text class="main-tag" x="1815" y="489">FULL-RANGE DYNAMICS</text>
+  <text class="node-title" x="1815" y="519">COMPRESSOR</text>
+  <text class="node-copy" x="1815" y="547">On / Off · Threshold</text>
+  <text class="node-copy" x="1815" y="572">Attack · Release · Makeup</text>
+  <text class="node-copy" x="1815" y="597">Auto Gain · GR meter</text>
+
+  <rect class="sum-node" x="2190" y="460" width="190" height="160" rx="12"/>
+  <text class="tag" x="2210" y="489">BASS + MAIN</text>
+  <text class="node-title" x="2210" y="519">OUTPUT SUM</text>
+  <text class="node-copy" x="2210" y="547">Compressor paths summed</text>
+  <text class="node-copy" x="2210" y="572">Level: -24 to +24 dB</text>
+
+  <rect class="node" x="2190" y="720" width="190" height="160" rx="12"/>
+  <text class="tag" x="2210" y="749">CABINET</text>
+  <text class="node-title" x="2210" y="779">CONVOLUTION</text>
+  <text class="node-copy" x="2210" y="807">Embedded IR selector</text>
+  <text class="node-copy" x="2210" y="832">4x10 - D6 · enabled</text>
+  <circle cx="2500" cy="800" r="34" fill="#26333e" stroke="#91a2af" stroke-width="2"/>
+  <text x="2500" y="806" text-anchor="middle" class="node-title">OUT</text>
+
+  <path d="M48 940 H2512" stroke="#33424e" stroke-width="1.5"/>
+  <text class="legend" x="56" y="974">SIGNAL DIRECTION</text>
+  <path d="M225 970 H285" class="wire"/>
+  <text class="legend" x="300" y="974">Shared / output</text>
+  <path d="M455 970 H515" class="bass-wire"/>
+  <text class="legend" x="530" y="974">Bass path</text>
+  <path d="M665 970 H725" class="main-wire"/>
+  <text class="legend" x="740" y="974">Mid / high path</text>
+  <text class="legend" x="2512" y="974" text-anchor="end">DDB AMP · SIGNAL FLOW</text>
+</svg>

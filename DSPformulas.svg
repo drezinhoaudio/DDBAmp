@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320" role="img" aria-labelledby="title desc">
+  <title id="title">DDB Amp DSP formulas</title>
+  <desc id="desc">Implementation-specific equations for gain, saturation, crossovers, peaking EQ, compressor behavior, distortion compensation, output summing, and cabinet convolution.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop offset="0" stop-color="#111923"/><stop offset="1" stop-color="#0b1017"/>
+    </linearGradient>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #e8edf3; }
+      .muted { fill: #9eacba; }
+      .card { fill: #151f2a; stroke: #2b3947; stroke-width: 1.5; }
+      .heading { font-size: 21px; font-weight: 700; }
+      .formula { font-family: Consolas, "Courier New", monospace; font-size: 16px; fill: #bde3ff; }
+      .body { font-size: 15px; }
+    </style>
+  </defs>
+  <rect width="1800" height="1320" rx="24" fill="url(#background)"/>
+  <text x="70" y="72" font-size="34" font-weight="700">DSP FORMULAS</text>
+  <text x="70" y="108" font-size="16" class="muted">Implementation-specific reference · variables and equations describe the current processor code</text>
+
+  <rect class="card" x="60" y="145" width="800" height="255" rx="16"/>
+  <text class="heading" x="90" y="185" fill="#6bc8d4">01 · Input, filters &amp; crossovers</text>
+  <text class="formula" x="90" y="225">G(dB) = 10^(dB / 20)</text>
+  <text class="formula" x="90" y="255">Dinput = 1.2 + 0.8 * (InputGain_dB + 12) / 24</text>
+  <text class="formula" x="90" y="285">InputSat[n] = tanh(Input[n] * G * Dinput) / tanh(Dinput)</text>
+  <text class="formula" x="90" y="325">f1 = clamp(Crossover1, 20 Hz, 0.45 * fs)</text>
+  <text class="formula" x="90" y="355">f2 = clamp(max(Crossover2, f1 + 20 Hz), f1 + 1 Hz, 0.45 * fs)</text>
+  <text class="body muted" x="90" y="383">Fixed 30 Hz LR4 high-pass precedes f1; f1 and f2 use complementary LR4 low/high splits.</text>
+
+  <rect class="card" x="890" y="145" width="850" height="255" rx="16"/>
+  <text class="heading" x="920" y="185" fill="#7fc98d">02 · Peaking EQ</text>
+  <text class="formula" x="920" y="225">A = 10^(gain_dB / 40)     omega = 2*pi*f0 / fs</text>
+  <text class="formula" x="920" y="255">alpha = sin(omega) / (2 * Q)     c = cos(omega)</text>
+  <text class="formula" x="920" y="295">a0 = 1 + alpha / A</text>
+  <text class="formula" x="920" y="325">b0 = (1 + alpha*A) / a0     b1 = -2*c / a0</text>
+  <text class="formula" x="920" y="355">b2 = (1 - alpha*A) / a0     a1 = -2*c / a0     a2 = (1 - alpha/A) / a0</text>
+  <text class="body muted" x="920" y="383">Standard peaking biquad, Q = 0.8. Bass centers: 60 / 80 / 120 / 150 Hz; High-End: 500 / 1k / 4k / 8k.</text>
+
+  <rect class="card" x="60" y="430" width="800" height="315" rx="16"/>
+  <text class="heading" x="90" y="470" fill="#e9a86c">03 · Bass path</text>
+  <text class="formula" x="90" y="510">BassEQ = Peak150(Peak120(Peak80(Peak60(Low))))</text>
+  <text class="formula" x="90" y="550">S(x, d) = tanh(d*x) / tanh(d)</text>
+  <text class="formula" x="90" y="580">BassSat = BassEQ + Mix * (S(BassEQ, Drive) - BassEQ)</text>
+  <text class="formula" x="90" y="625">Drive = BassDrive + (BassOverdrive ? 10 : 0)</text>
+  <text class="formula" x="90" y="665">BassCompOut = BassSat * compressorGain(detector, settings)</text>
+  <text class="body muted" x="90" y="711">Mix is 0–1. Compressor is independently switchable; auto makeup is threshold-based.</text>
+
+  <rect class="card" x="890" y="430" width="850" height="315" rx="16"/>
+  <text class="heading" x="920" y="470" fill="#61a9e8">04 · Mid / High paths &amp; shared EQ</text>
+  <text class="formula" x="920" y="510">Mid = S(LR4-LP(Upper, f2) * Gmid, Dmid)</text>
+  <text class="formula" x="920" y="545">HighIn = LR4-HP(Upper, f2) * Ghigh</text>
+  <text class="formula" x="920" y="580" font-size="14">Tube = tanh(d*x)/tanh(d) ; Clip = clamp(d*x, -1, 1)</text>
+  <text class="formula" x="920" y="610" font-size="13">Fuzz = clamp((tanh(1.5*u) + 0.2*u^2)/(tanh(1.5)+0.2), -1, 1); u = clamp(d*x, -1, 1)</text>
+  <text class="formula" x="920" y="640" font-size="14">a = exp(-1/(0.05*fs)); Pinput = a*Pinput + (1-a)*HighIn^2; Pdist = a*Pdist + (1-a)*HighDist^2</text>
+  <text class="formula" x="920" y="670" font-size="14">HighMakeup = smoothed clamp(sqrt(Pinput/Pdist), 0.25, 4)</text>
+  <text class="formula" x="920" y="700" font-size="14">MidHigh = LR4-LP11k(Peak8k(Peak4k(Peak1k(Peak500(Mid + High)))))</text>
+  <text class="body muted" x="920" y="730">The High distortion RMS estimate is per channel and only applied while distortion is enabled.</text>
+
+  <rect class="card" x="60" y="775" width="1680" height="455" rx="16"/>
+  <text class="heading" x="90" y="815" fill="#bd91f2">05 · Dynamics, makeup &amp; output</text>
+  <text class="formula" x="90" y="855">detector = max(abs(left), abs(right)); choose attack when detector &gt; envelope, otherwise release</text>
+  <text class="formula" x="90" y="885">a = exp(-1 / (0.001 * time_ms * fs))     envelope = a*envelope + (1-a)*detector</text>
+  <text class="formula" x="90" y="925">L = 20*log10(max(envelope, 1e-6)); C = L if L &lt;= threshold else threshold + (L-threshold)/4</text>
+  <text class="formula" x="90" y="955">compressorGain = 10^((C - L + makeup_dB) / 20)</text>
+  <text class="formula" x="90" y="995">autoMakeup_dB = clamp(-0.75 * threshold_dB, 0, 24)</text>
+  <text class="formula" x="90" y="1025">Bass + MidHigh = Bass * BassCompGain + MidHigh * MainCompGain</text>
+  <text class="formula" x="90" y="1055">Output = (Bass + MidHigh) * 10^(OutputSum_dB / 20)</text>
+  <text class="body muted" x="90" y="1100">The compressor is hard-knee, 4:1 above threshold. Auto makeup is a fixed threshold estimate, not loudness analysis.</text>
+  <text class="body muted" x="90" y="1132">Cabinet on: Output is convolved with the selected embedded IR; JUCE stereo convolution uses trimming and normalization.</text>
+  <text class="body muted" x="90" y="1183">fs = sample rate · LR4 = fourth-order Linkwitz-Riley · gain terms are linear unless marked dB.</text>
+  <text class="body muted" x="90" y="1208">The fixed 11 kHz low-pass is limited to 0.45 * fs. Effective crossovers are likewise limited by sample rate.</text>
+</svg>
